@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة تحكم المتجر</title>
+<title>فرشتي FORSHTI — لوحة التحكم</title>
+<meta name="description" content="لوحة تحكم فرشتي — كتب تلوين وأنشطة ممتعة للأطفال">
+<meta name="theme-color" content="#ff6b5e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--primary:#0f766e;--primary-dark:#115e59;--accent:#f59e0b;--bg:#f1f5f9;--card:#fff;
-    --text:#0f172a;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--radius:14px}
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#ff6b5e;--sunny:#ffc93c;--bg:#fff8ec;--card:#fff;
+    --text:#3b2f2f;--muted:#8a7a72;--border:#f3e2c7;--danger:#dc2626;--radius:18px}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  body{font-family:'Baloo Bhaijaan 2','Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text)}
   button{font-family:inherit;cursor:pointer;border:none}
   input,select,textarea{font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;width:100%;background:#fff}
   label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
   .container{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
 
   /* Login */
-  .login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
-  .login{background:var(--card);border-radius:20px;padding:36px 32px;width:min(400px,100%);box-shadow:0 10px 40px rgba(15,23,42,.12);text-align:center}
+  .login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,#fff8ec,#ccfbf1 60%,#ffe4e0)}.login .logo-mark{width:72px;height:72px}.login .brand{font-size:34px;font-weight:800;color:var(--primary);line-height:1.1}.login .brand small{display:block;font-size:11px;letter-spacing:4px;color:var(--accent)}.login .tagline{color:var(--muted);font-weight:700;margin-bottom:4px}
+  .login{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px 32px;width:min(400px,100%);box-shadow:0 10px 40px rgba(15,23,42,.12);text-align:center}
   .login h1{font-size:26px;font-weight:800;margin-bottom:6px}
   .login p{color:var(--muted);margin-bottom:20px}
   .login .field{text-align:right;margin-bottom:14px}
@@ -31,13 +33,12 @@
   .err{color:var(--danger);font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
 
   /* Layout */
-  header{background:#0f172a;color:#fff}
+  header{background:#134e4a;color:#fff}
   .header-inner{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
-  .logo{font-size:22px;font-weight:800}
-  .logo span{color:var(--accent)}
+  .logo{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:800;line-height:1}.logo-mark{width:38px;height:38px;flex-shrink:0}.logo-text{display:flex;flex-direction:column}.logo-text small{font-size:9px;letter-spacing:3px;color:var(--sunny);font-weight:800}.logo .admin-label{font-size:14px;color:#99f6e4;font-weight:700}
   nav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
-  nav button{background:transparent;color:#cbd5e1;font-weight:700;padding:8px 16px;border-radius:999px;font-size:15px}
-  nav button.active{background:var(--primary);color:#fff}
+  nav button{background:transparent;color:#ccfbf1;font-weight:700;padding:8px 16px;border-radius:999px;font-size:15px}
+  nav button.active{background:var(--accent);color:#fff}
   .hidden{display:none!important}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
@@ -73,7 +74,10 @@
 <!-- شاشة الدخول -->
 <div class="login-wrap" id="loginWrap">
   <form class="login" id="loginForm">
-    <h1>🔐 لوحة تحكم المتجر</h1>
+    <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="39" r="4" fill="#ff6b5e"/><circle cx="18" cy="43" r="3" fill="#ffc93c"/><circle cx="5" cy="30" r="2.6" fill="#14b8a6"/><circle cx="14" cy="33" r="2" fill="#7c5cff"/><path d="M26 22 40 8a3.6 3.6 0 0 1 5 5L31 27z" fill="#ffc93c"/><path d="M22 26l4-4 5 5-4 4z" fill="#14b8a6"/><path d="M22 26l5 5c-3 5-9 9-15 9 0-6 4-12 10-14z" fill="#ff6b5e"/></svg>
+    <div class="brand">فرشتي<small>FORSHTI</small></div>
+    <p class="tagline">كتب تلوين وأنشطة ممتعة للأطفال</p>
+    <h1>🔐 لوحة التحكم</h1>
     <p>ادخل كلمة سر الإدارة للمتابعة</p>
     <div class="field"><label>رابط الـ API (الـ Worker)</label>
       <input id="apiUrl" placeholder="https://store.abuhassibaa.workers.dev" required></div>
@@ -88,7 +92,7 @@
 <div id="app" class="hidden">
   <header>
     <div class="container header-inner">
-      <div class="logo">لوحة التحكم<span>.</span></div>
+      <div class="logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="39" r="4" fill="#ff6b5e"/><circle cx="18" cy="43" r="3" fill="#ffc93c"/><circle cx="5" cy="30" r="2.6" fill="#14b8a6"/><circle cx="14" cy="33" r="2" fill="#7c5cff"/><path d="M26 22 40 8a3.6 3.6 0 0 1 5 5L31 27z" fill="#ffc93c"/><path d="M22 26l4-4 5 5-4 4z" fill="#14b8a6"/><path d="M22 26l5 5c-3 5-9 9-15 9 0-6 4-12 10-14z" fill="#ff6b5e"/></svg><span class="logo-text">فرشتي<small>FORSHTI</small></span><span class="admin-label">لوحة التحكم</span></div>
       <nav>
         <button data-tab="overview" class="active">📊 نظرة عامة</button>
         <button data-tab="products">📦 المنتجات</button>
@@ -112,11 +116,11 @@
           <input type="hidden" id="p_id">
           <div class="form-grid">
             <div><label>اسم المنتج *</label><input id="p_name" required></div>
-            <div><label>التصنيف</label><input id="p_category" placeholder="إلكترونيات"></div>
+            <div><label>التصنيف</label><input id="p_category" placeholder="كتب تلوين"></div>
             <div><label>السعر (ج.م) *</label><input id="p_price" type="number" min="0" step="any" required></div>
             <div><label>السعر قبل الخصم</label><input id="p_old_price" type="number" min="0" step="any"></div>
             <div><label>المخزون</label><input id="p_stock" type="number" min="0" value="0"></div>
-            <div><label>إيموجي</label><input id="p_emoji" placeholder="🛍️" maxlength="4"></div>
+            <div><label>إيموجي</label><input id="p_emoji" placeholder="🎨" maxlength="4"></div>
             <div class="wide"><label>لينك صورة المنتج (اختياري — بيظهر بدل الإيموجي)</label><input id="p_image" placeholder="https://..."></div>
             <div class="wide"><label>الوصف</label><textarea id="p_description" rows="2"></textarea></div>
             <div><label>الحالة</label>

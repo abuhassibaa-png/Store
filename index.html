@@ -3,40 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متجري — تسوق أونلاين</title>
-<meta name="description" content="متجر إلكتروني — منتجات مختارة بأسعار مناسبة، والدفع عند الاستلام.">
+<title>فرشتي FORSHTI — كتب تلوين وأنشطة ممتعة للأطفال</title>
+<meta name="description" content="فرشتي FORSHTI — كتب تلوين وأنشطة ممتعة للأطفال، والدفع عند الاستلام.">
+<meta name="theme-color" content="#ff6b5e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--primary:#0f766e;--primary-dark:#115e59;--accent:#f59e0b;--bg:#f8fafc;--card:#fff;
-    --text:#0f172a;--muted:#64748b;--border:#e2e8f0;--radius:16px;--shadow:0 4px 24px rgba(15,23,42,.08)}
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#ff6b5e;--sunny:#ffc93c;--bg:#fff8ec;--card:#fff;
+    --text:#3b2f2f;--muted:#8a7a72;--border:#f3e2c7;--radius:20px;--shadow:0 6px 24px rgba(255,107,94,.12)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  body{font-family:'Baloo Bhaijaan 2','Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
   button{font-family:inherit;cursor:pointer;border:none}
   input,textarea{font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;width:100%}
   label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
   .container{max-width:1200px;margin:0 auto;padding:0 16px}
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
   .header-inner{display:flex;align-items:center;gap:16px;padding:14px 0}
-  .logo{font-size:26px;font-weight:800;color:var(--primary)}.logo span{color:var(--accent)}
-  .search{flex:1;display:flex;align-items:center;gap:8px;background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:8px 16px}
+  .logo{display:flex;align-items:center;gap:9px;font-size:28px;font-weight:800;color:var(--primary);text-decoration:none;line-height:1}.logo-mark{width:42px;height:42px;flex-shrink:0}.logo-text{display:flex;flex-direction:column}.logo-text small{font-size:10px;letter-spacing:3px;color:var(--accent);font-weight:800}.logo .dot{color:var(--accent)}
+  .search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 16px}
   .search input{flex:1;border:none;background:none;outline:none;padding:0}
   .cart-btn{position:relative;background:var(--primary);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;display:flex;gap:8px}
   .cart-count{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-  .hero{background:linear-gradient(135deg,var(--primary),#134e4a);color:#fff;border-radius:24px;margin:24px 0;padding:48px 32px;text-align:center}
+  .hero{background:linear-gradient(135deg,#14b8a6,#0d9488 55%,#ff6b5e 135%);color:#fff;border-radius:24px;margin:24px 0;padding:48px 32px;text-align:center}
   .hero h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:12px}
   .hero p{font-size:clamp(15px,2.5vw,19px);opacity:.92;max-width:640px;margin:0 auto 24px}
-  .hero .cta{background:var(--accent);color:#fff;font-weight:800;font-size:16px;padding:12px 32px;border-radius:999px}
+  .hero .cta{background:var(--sunny);color:#5b4300;font-weight:800;font-size:16px;padding:12px 32px;border-radius:999px}
   .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
   .badge{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
   .cats{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px}
   .cat{padding:8px 20px;border-radius:999px;background:var(--card);border:1.5px solid var(--border);font-weight:700;font-size:15px}
-  .cat.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .cat.active{background:var(--accent);color:#fff;border-color:var(--accent)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:20px 0 48px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card-img{position:relative;height:180px;display:flex;align-items:center;justify-content:center;font-size:84px}
   .card-img img{width:100%;height:100%;object-fit:cover}
-  .discount{position:absolute;top:12px;inset-inline-start:12px;background:#dc2626;color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .discount{position:absolute;top:12px;inset-inline-start:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
   .stock-out{position:absolute;inset:0;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#dc2626}
   .card-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
   .card-cat{font-size:12px;font-weight:700;color:var(--primary)}
@@ -45,7 +46,7 @@
   .price-row{display:flex;align-items:baseline;gap:10px;margin-top:6px}
   .price{font-size:20px;font-weight:800;color:var(--primary)}
   .old-price{font-size:14px;color:var(--muted);text-decoration:line-through}
-  .add-btn{margin-top:10px;background:var(--primary);color:#fff;font-weight:800;font-size:15px;padding:11px;border-radius:12px}
+  .add-btn{margin-top:10px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px;border-radius:12px}
   .add-btn:disabled{background:#cbd5e1;cursor:not-allowed}
   .empty{grid-column:1/-1;text-align:center;padding:64px 16px;color:var(--muted);font-size:17px}
   .overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
@@ -77,28 +78,28 @@
   .success a{display:inline-block;margin-top:14px;background:#25d366;color:#fff;font-weight:800;padding:12px 24px;border-radius:12px}
   .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--text);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;z-index:80;transition:transform .3s}
   .toast.show{transform:translate(-50%,0)}
-  footer{background:#0f172a;color:#cbd5e1;padding:36px 0;text-align:center}
-  footer .logo{color:#fff;margin-bottom:8px}
+  footer{background:#134e4a;color:#ccfbf1;padding:36px 0;text-align:center}
+  footer .logo{color:#fff;margin-bottom:8px;justify-content:center}footer .tagline{color:var(--sunny);font-weight:700}
   @media(max-width:640px){.search{display:none}.hero{padding:36px 20px}}
 </style>
 </head>
 <body>
 <header>
   <div class="container header-inner">
-    <a class="logo" href="#" id="storeName">متجري<span>.</span></a>
-    <label class="search">🔍 <input id="searchInput" type="search" placeholder="ابحث عن منتج..."></label>
+    <a class="logo" href="#" id="storeName"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="39" r="4" fill="#ff6b5e"/><circle cx="18" cy="43" r="3" fill="#ffc93c"/><circle cx="5" cy="30" r="2.6" fill="#14b8a6"/><circle cx="14" cy="33" r="2" fill="#7c5cff"/><path d="M26 22 40 8a3.6 3.6 0 0 1 5 5L31 27z" fill="#ffc93c"/><path d="M22 26l4-4 5 5-4 4z" fill="#14b8a6"/><path d="M22 26l5 5c-3 5-9 9-15 9 0-6 4-12 10-14z" fill="#ff6b5e"/></svg><span class="logo-text">فرشتي<small>FORSHTI</small></span></a>
+    <label class="search">🔍 <input id="searchInput" type="search" placeholder="ابحث عن كتاب أو نشاط..."></label>
     <button class="cart-btn" id="openCart">🛒 السلة <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
 <div class="container">
   <section class="hero">
-    <h1>كل اللي تحتاجه، في مكان واحد</h1>
-    <p>منتجات مختارة بعناية وأسعار مناسبة، واطلب في دقيقة — والدفع عند الاستلام.</p>
-    <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تصفح المنتجات</button>
+    <h1>فرشتي 🎨 كتب تلوين وأنشطة ممتعة للأطفال</h1>
+    <p>رسومات لطيفة وأنشطة مبهجة تنمّي خيال طفلك، واطلب في دقيقة — والدفع عند الاستلام.</p>
+    <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تصفح الكتب والأنشطة</button>
   </section>
   <div class="badges">
-    <span class="badge">🚚 شحن سريع</span><span class="badge">💵 الدفع عند الاستلام</span>
+    <span class="badge">🎨 رسومات ممتعة للأطفال</span><span class="badge">💵 الدفع عند الاستلام</span>
     <span class="badge">↩️ إرجاع سهل</span><span class="badge">💬 دعم على واتساب</span>
   </div>
   <nav class="cats" id="cats"></nav>
@@ -107,7 +108,8 @@
 
 <footer>
   <div class="container">
-    <div class="logo" id="storeNameFoot">متجري<span>.</span></div>
+    <div class="logo" id="storeNameFoot"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="39" r="4" fill="#ff6b5e"/><circle cx="18" cy="43" r="3" fill="#ffc93c"/><circle cx="5" cy="30" r="2.6" fill="#14b8a6"/><circle cx="14" cy="33" r="2" fill="#7c5cff"/><path d="M26 22 40 8a3.6 3.6 0 0 1 5 5L31 27z" fill="#ffc93c"/><path d="M22 26l4-4 5 5-4 4z" fill="#14b8a6"/><path d="M22 26l5 5c-3 5-9 9-15 9 0-6 4-12 10-14z" fill="#ff6b5e"/></svg><span class="logo-text">فرشتي<small>FORSHTI</small></span></div>
+    <p class="tagline">كتب تلوين وأنشطة ممتعة للأطفال</p>
     <p>للطلب والاستفسار تواصل معنا على واتساب — الدفع عند الاستلام.</p>
     <p id="year"></p>
   </div>
@@ -140,7 +142,7 @@
    apiUrl: رابط الـ Worker بعد نشره على Cloudflare
    ============================================================ */
 const CONFIG = {
-  storeName: "متجري",
+  storeName: "فرشتي",
   apiUrl: "https://store.abuhassibaa.workers.dev",
   whatsappNumber: "201154805602",
   currency: "ج.م",
@@ -159,16 +161,14 @@ const FALLBACK_PRODUCTS = [
 ];
 
 const GRADIENTS=["linear-gradient(135deg,#ccfbf1,#99f6e4)","linear-gradient(135deg,#fef3c7,#fde68a)",
- "linear-gradient(135deg,#dbeafe,#bfdbfe)","linear-gradient(135deg,#fce7f3,#fbcfe8)",
+ "linear-gradient(135deg,#ffe4e0,#ffc9c2)","linear-gradient(135deg,#fce7f3,#fbcfe8)",
  "linear-gradient(135deg,#e0e7ff,#c7d2fe)","linear-gradient(135deg,#dcfce7,#bbf7d0)"];
 const fmt=n=>Number(n).toLocaleString("en-US")+" "+CONFIG.currency;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let PRODUCTS=[], cart=JSON.parse(localStorage.getItem("store_cart")||"{}");
 let activeCat="الكل", query="";
 
-document.getElementById("storeName").innerHTML=CONFIG.storeName+"<span>.</span>";
-document.getElementById("storeNameFoot").innerHTML=CONFIG.storeName+"<span>.</span>";
-document.title=CONFIG.storeName+" — تسوق أونلاين";
+document.title=CONFIG.storeName+" FORSHTI — كتب تلوين وأنشطة ممتعة للأطفال";
 document.getElementById("year").textContent="© "+new Date().getFullYear()+" "+CONFIG.storeName;
 
 async function loadProducts(){
