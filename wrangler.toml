@@ -1,0 +1,17 @@
+name = "store-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# قاعدة البيانات D1 — غيّر database_id بعد إنشائها من لوحة Cloudflare
+[[d1_databases]]
+binding = "DB"
+database_name = "store-db"
+database_id = "ضع-هنا-معرف-قاعدة-البيانات"
+
+[vars]
+FREE_SHIPPING_OVER = "1000"
+SHIPPING_FEE = "60"
+
+# كلمة سر لوحة التحكم بتتضاف كـ Secret (مش هنا):
+#   wrangler secret put ADMIN_PASSWORD
+# أو من لوحة Cloudflare: Worker ← Settings ← Variables and Secrets

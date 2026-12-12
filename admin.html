@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المتجر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--primary:#0f766e;--primary-dark:#115e59;--accent:#f59e0b;--bg:#f1f5f9;--card:#fff;
+    --text:#0f172a;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  button{font-family:inherit;cursor:pointer;border:none}
+  input,select,textarea{font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;width:100%;background:#fff}
+  label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+  .container{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+
+  /* Login */
+  .login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .login{background:var(--card);border-radius:20px;padding:36px 32px;width:min(400px,100%);box-shadow:0 10px 40px rgba(15,23,42,.12);text-align:center}
+  .login h1{font-size:26px;font-weight:800;margin-bottom:6px}
+  .login p{color:var(--muted);margin-bottom:20px}
+  .login .field{text-align:right;margin-bottom:14px}
+  .btn{background:var(--primary);color:#fff;font-weight:800;padding:12px 22px;border-radius:12px;font-size:15px;transition:background .15s}
+  .btn:hover{background:var(--primary-dark)}
+  .btn.block{width:100%}
+  .btn.ghost{background:#e2e8f0;color:var(--text)}
+  .btn.danger{background:var(--danger)}
+  .btn.small{padding:7px 14px;font-size:13px;border-radius:9px}
+  .err{color:var(--danger);font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
+
+  /* Layout */
+  header{background:#0f172a;color:#fff}
+  .header-inner{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .logo{font-size:22px;font-weight:800}
+  .logo span{color:var(--accent)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+  nav button{background:transparent;color:#cbd5e1;font-weight:700;padding:8px 16px;border-radius:999px;font-size:15px}
+  nav button.active{background:var(--primary);color:#fff}
+  .hidden{display:none!important}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+  .stat .label{color:var(--muted);font-weight:700;font-size:14px}
+  .stat .value{font-size:30px;font-weight:800;color:var(--primary)}
+  .stat .sub{font-size:13px;color:var(--muted)}
+
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+  .panel h2{font-size:19px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .panel h2 .btn{margin-inline-start:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:right;color:var(--muted);font-size:13px;padding:10px 8px;border-bottom:2px solid var(--border)}
+  td{padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .thumb{width:44px;height:44px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+  .status{font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#92400e}
+  .status.done{background:#dcfce7;color:#166534}.status.cancel{background:#fee2e2;color:#991b1b}
+  .status.ship{background:#dbeafe;color:#1e40af}
+  select.status-sel{width:auto;padding:6px 10px;font-size:13px;font-weight:700}
+  .items-list{font-size:13px;color:var(--muted)}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .form-grid .wide{grid-column:1/-1}
+  .actions{display:flex;gap:8px;margin-top:16px}
+  .empty{text-align:center;color:var(--muted);padding:36px 0}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--text);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;z-index:80;transition:transform .3s}
+  .toast.show{transform:translate(-50%,0)}
+  @media(max-width:720px){table{font-size:13px}td,th{padding:8px 5px}}
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div class="login-wrap" id="loginWrap">
+  <form class="login" id="loginForm">
+    <h1>🔐 لوحة تحكم المتجر</h1>
+    <p>ادخل كلمة سر الإدارة للمتابعة</p>
+    <div class="field"><label>رابط الـ API (الـ Worker)</label>
+      <input id="apiUrl" placeholder="https://store-api.اسمك.workers.dev" required></div>
+    <div class="field"><label>كلمة السر</label>
+      <input id="password" type="password" placeholder="••••••••" required></div>
+    <button class="btn block" type="submit">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<!-- اللوحة -->
+<div id="app" class="hidden">
+  <header>
+    <div class="container header-inner">
+      <div class="logo">لوحة التحكم<span>.</span></div>
+      <nav>
+        <button data-tab="overview" class="active">📊 نظرة عامة</button>
+        <button data-tab="products">📦 المنتجات</button>
+        <button data-tab="orders">🧾 الطلبات</button>
+        <button data-tab="customers">👥 العملاء</button>
+        <button id="logout">خروج</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="tab-overview">
+      <div class="stats" id="stats"></div>
+      <div class="panel"><h2>أحدث الطلبات</h2><div id="recentOrders"></div></div>
+    </section>
+
+    <section id="tab-products" class="hidden">
+      <div class="panel">
+        <h2 id="productFormTitle">➕ إضافة منتج</h2>
+        <form id="productForm">
+          <input type="hidden" id="p_id">
+          <div class="form-grid">
+            <div><label>اسم المنتج *</label><input id="p_name" required></div>
+            <div><label>التصنيف</label><input id="p_category" placeholder="إلكترونيات"></div>
+            <div><label>السعر (ج.م) *</label><input id="p_price" type="number" min="0" step="any" required></div>
+            <div><label>السعر قبل الخصم</label><input id="p_old_price" type="number" min="0" step="any"></div>
+            <div><label>المخزون</label><input id="p_stock" type="number" min="0" value="0"></div>
+            <div><label>إيموجي</label><input id="p_emoji" placeholder="🛍️" maxlength="4"></div>
+            <div class="wide"><label>لينك صورة المنتج (اختياري — بيظهر بدل الإيموجي)</label><input id="p_image" placeholder="https://..."></div>
+            <div class="wide"><label>الوصف</label><textarea id="p_description" rows="2"></textarea></div>
+            <div><label>الحالة</label>
+              <select id="p_active"><option value="1">ظاهر في المتجر</option><option value="0">مخفي</option></select></div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit" id="productSubmit">حفظ المنتج</button>
+            <button class="btn ghost hidden" type="button" id="productCancel">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel"><h2>📦 كل المنتجات</h2><div id="productsTable"></div></div>
+    </section>
+
+    <section id="tab-orders" class="hidden">
+      <div class="panel">
+        <h2>🧾 الطلبات
+          <select id="orderFilter" style="width:auto;margin-inline-start:auto">
+            <option value="">كل الحالات</option><option>جديد</option><option>قيد التجهيز</option>
+            <option>تم الشحن</option><option>تم التسليم</option><option>ملغي</option>
+          </select>
+        </h2>
+        <div id="ordersTable"></div>
+      </div>
+    </section>
+
+    <section id="tab-customers" class="hidden">
+      <div class="panel"><h2>👥 العملاء</h2><div id="customersTable"></div></div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* لو الـ API على نفس الدومين سيبها فاضية، غير كده حط رابط الـ Worker هنا */
+const DEFAULT_API = "";
+
+let API = sessionStorage.getItem("apiUrl") || DEFAULT_API;
+let PASS = sessionStorage.getItem("adminPass") || "";
+const fmt = n => Number(n||0).toLocaleString("en-US") + " ج.م";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(path, opts = {}) {
+  const res = await fetch(API.replace(/\/$/,"") + path, {
+    ...opts,
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + PASS, ...(opts.headers||{}) }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("خطأ " + res.status));
+  return data;
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2400);
+}
+
+/* دخول */
+document.getElementById("apiUrl").value = API;
+document.getElementById("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  API = document.getElementById("apiUrl").value.trim();
+  PASS = document.getElementById("password").value;
+  try {
+    await api("/api/admin/stats");
+    sessionStorage.setItem("apiUrl", API);
+    sessionStorage.setItem("adminPass", PASS);
+    enterApp();
+  } catch (err) {
+    document.getElementById("loginErr").textContent = "بيانات الدخول غير صحيحة أو الرابط غلط";
+  }
+};
+document.getElementById("logout").onclick = () => { sessionStorage.clear(); location.reload(); };
+
+function enterApp(){
+  document.getElementById("loginWrap").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  loadOverview(); loadProducts(); loadOrders(); loadCustomers();
+}
+if (API && PASS) { api("/api/admin/stats").then(enterApp).catch(()=>{}); }
+
+/* التبويبات */
+document.querySelectorAll("nav button[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+  ["overview","products","orders","customers"].forEach(t =>
+    document.getElementById("tab-"+t).classList.toggle("hidden", t!==b.dataset.tab));
+});
+
+/* نظرة عامة */
+async function loadOverview(){
+  const s = await api("/api/admin/stats");
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><div class="label">طلبات النهاردة</div><div class="value">${s.today.c}</div>
+      <div class="sub">بقيمة ${fmt(s.today.rev)}</div></div>
+    <div class="stat"><div class="label">إجمالي الطلبات</div><div class="value">${s.orders.c}</div>
+      <div class="sub">إجمالي المبيعات ${fmt(s.orders.rev)}</div></div>
+    <div class="stat"><div class="label">المنتجات</div><div class="value">${s.products}</div></div>
+    <div class="stat"><div class="label">العملاء</div><div class="value">${s.customers}</div></div>`;
+  document.getElementById("recentOrders").innerHTML = s.recent.length ? `
+    <table><tr><th>#</th><th>العميل</th><th>الموبايل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr>
+    ${s.recent.map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}</td><td dir="ltr">${esc(o.phone)}</td>
+      <td><b>${fmt(o.total)}</b></td><td>${statusBadge(o.status)}</td>
+      <td>${new Date(o.created_at+"Z").toLocaleString("ar-EG")}</td></tr>`).join("")}</table>`
+    : `<div class="empty">لسه مفيش طلبات</div>`;
+}
+function statusBadge(s){
+  const cls = s==="تم التسليم"?"done":s==="ملغي"?"cancel":s==="تم الشحن"?"ship":"";
+  return `<span class="status ${cls}">${esc(s)}</span>`;
+}
+
+/* المنتجات */
+let productsCache = [];
+async function loadProducts(){
+  productsCache = await api("/api/admin/products");
+  document.getElementById("productsTable").innerHTML = productsCache.length ? `
+    <table><tr><th></th><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th></th></tr>
+    ${productsCache.map(p=>`<tr>
+      <td><div class="thumb">${p.image?`<img src="${esc(p.image)}">`:esc(p.emoji||"🛍️")}</div></td>
+      <td><b>${esc(p.name)}</b></td><td>${esc(p.category)}</td>
+      <td>${fmt(p.price)}${p.old_price?` <s style="color:var(--muted)">${fmt(p.old_price)}</s>`:""}</td>
+      <td>${p.stock}</td><td>${p.active?"✅ ظاهر":"🚫 مخفي"}</td>
+      <td style="white-space:nowrap">
+        <button class="btn ghost small" onclick="editProduct(${p.id})">تعديل</button>
+        <button class="btn danger small" onclick="deleteProduct(${p.id})">حذف</button>
+      </td></tr>`).join("")}</table>`
+    : `<div class="empty">لسه مفيش منتجات — ضيف أول منتج من فوق</div>`;
+}
+function editProduct(id){
+  const p = productsCache.find(x=>x.id===id); if(!p) return;
+  p_id.value=p.id; p_name.value=p.name; p_category.value=p.category||"";
+  p_price.value=p.price; p_old_price.value=p.old_price||""; p_stock.value=p.stock||0;
+  p_emoji.value=p.emoji||""; p_image.value=p.image||""; p_description.value=p.description||"";
+  p_active.value=String(p.active);
+  document.getElementById("productFormTitle").textContent = "✏️ تعديل: " + p.name;
+  document.getElementById("productSubmit").textContent = "حفظ التعديلات";
+  document.getElementById("productCancel").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetProductForm(){
+  document.getElementById("productForm").reset(); p_id.value="";
+  document.getElementById("productFormTitle").textContent = "➕ إضافة منتج";
+  document.getElementById("productSubmit").textContent = "حفظ المنتج";
+  document.getElementById("productCancel").classList.add("hidden");
+}
+document.getElementById("productCancel").onclick = resetProductForm;
+document.getElementById("productForm").onsubmit = async e => {
+  e.preventDefault();
+  const body = { name:p_name.value.trim(), category:p_category.value.trim()||"عام",
+    price:parseFloat(p_price.value)||0, old_price:parseFloat(p_old_price.value)||null,
+    stock:parseInt(p_stock.value)||0, emoji:p_emoji.value.trim()||"🛍️",
+    image:p_image.value.trim(), description:p_description.value.trim(),
+    active:parseInt(p_active.value) };
+  try {
+    if (p_id.value) await api("/api/admin/products/"+p_id.value,{method:"PUT",body:JSON.stringify(body)});
+    else await api("/api/admin/products",{method:"POST",body:JSON.stringify(body)});
+    toast("تم حفظ المنتج ✅"); resetProductForm(); loadProducts(); loadOverview();
+  } catch(err){ toast("خطأ: "+err.message); }
+};
+async function deleteProduct(id){
+  if(!confirm("متأكد من حذف المنتج؟")) return;
+  await api("/api/admin/products/"+id,{method:"DELETE"});
+  toast("تم حذف المنتج"); loadProducts(); loadOverview();
+}
+
+/* الطلبات */
+async function loadOrders(){
+  const f = document.getElementById("orderFilter").value;
+  const orders = await api("/api/admin/orders" + (f ? "?status="+encodeURIComponent(f) : ""));
+  const statuses = ["جديد","قيد التجهيز","تم الشحن","تم التسليم","ملغي"];
+  document.getElementById("ordersTable").innerHTML = orders.length ? `
+    <table><tr><th>#</th><th>العميل</th><th>المنتجات</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr>
+    ${orders.map(o=>`<tr>
+      <td>${o.id}</td>
+      <td><b>${esc(o.name)}</b><br><span dir="ltr">${esc(o.phone)}</span><br>
+          <span class="items-list">${esc(o.address||"")}${o.notes?" — "+esc(o.notes):""}</span></td>
+      <td class="items-list">${(o.items||[]).map(i=>`${esc(i.name)} × ${i.qty}`).join("<br>")}</td>
+      <td><b>${fmt(o.total)}</b><br><span class="items-list">شحن ${o.shipping?fmt(o.shipping):"مجاني"}</span></td>
+      <td><select class="status-sel" onchange="setOrderStatus(${o.id},this.value)">
+        ${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td>
+      <td>${new Date(o.created_at+"Z").toLocaleString("ar-EG")}</td>
+    </tr>`).join("")}</table>`
+    : `<div class="empty">مفيش طلبات بالحالة دي</div>`;
+}
+document.getElementById("orderFilter").onchange = loadOrders;
+async function setOrderStatus(id,status){
+  await api("/api/admin/orders/"+id,{method:"PUT",body:JSON.stringify({status})});
+  toast("تم تحديث حالة الطلب ✅"); loadOverview();
+}
+
+/* العملاء */
+async function loadCustomers(){
+  const customers = await api("/api/admin/customers");
+  document.getElementById("customersTable").innerHTML = customers.length ? `
+    <table><tr><th>العميل</th><th>الموبايل</th><th>العنوان</th><th>الطلبات</th><th>إجمالي المشتريات</th><th>آخر طلب</th></tr>
+    ${customers.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td dir="ltr">${esc(c.phone)}</td>
+      <td>${esc(c.address||"—")}</td><td>${c.orders_count}</td><td><b>${fmt(c.total_spent)}</b></td>
+      <td>${c.last_order?new Date(c.last_order+"Z").toLocaleDateString("ar-EG"):"—"}</td></tr>`).join("")}</table>`
+    : `<div class="empty">لسه مفيش عملاء</div>`;
+}
+</script>
+</body>
+</html>
