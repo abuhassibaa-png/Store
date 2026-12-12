@@ -76,7 +76,7 @@
     <h1>🔐 لوحة تحكم المتجر</h1>
     <p>ادخل كلمة سر الإدارة للمتابعة</p>
     <div class="field"><label>رابط الـ API (الـ Worker)</label>
-      <input id="apiUrl" placeholder="https://store-api.abuhassibaa.workers.dev" required></div>
+      <input id="apiUrl" placeholder="https://store.abuhassibaa.workers.dev" required></div>
     <div class="field"><label>كلمة السر</label>
       <input id="password" type="password" placeholder="••••••••" required></div>
     <button class="btn block" type="submit">دخول</button>
@@ -153,7 +153,7 @@
 
 <script>
 /* لو الـ API على نفس الدومين سيبها فاضية، غير كده حط رابط الـ Worker هنا */
-const DEFAULT_API = "https://store-api.abuhassibaa.workers.dev";
+const DEFAULT_API = "https://store.abuhassibaa.workers.dev";
 
 let API = sessionStorage.getItem("apiUrl") || DEFAULT_API;
 let PASS = sessionStorage.getItem("adminPass") || "";
