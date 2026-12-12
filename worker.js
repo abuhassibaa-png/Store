@@ -168,7 +168,6 @@ async function handleApi(req, env) {
     } catch (e) {
       return json({ error: "خطأ في السيرفر", detail: String(e) }, 500);
     }
-  }
 }
 
 export default {
